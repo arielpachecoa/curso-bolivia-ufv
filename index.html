@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso Bolivia — Universidad Francisco de Vitoria (UFV)</title>
+  
+  <!-- Tipografías Oficiales UFV (Manual de Identidad Visual: Playfair Display, Manrope y Arimo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       TOKENS OFICIALES MANUAL DE IDENTIDAD VISUAL UFV (JULIO 2025)
+       ========================================================================== */
+    :root {
+      --ufv-white: #FFFFFF;
+      --ufv-light-blue-bg: #F4F9FF;
+      --ufv-blue: #003865;               /* PANTONE 2955 C - Dominante */
+      --ufv-dark-blue: #001A33;          /* PANTONE 2965 C - Fondos oscuros */
+      
+      --ufv-sky-blue: #649EFF;           /* PANTONE 2171 C - Acento sobre UFV Blue */
+      --ufv-action-blue: #0072F5;        /* Action Interactive Web */
+      --ufv-intense-pink: #FF5D74;       /* SOLO acento sobre fondos oscuros */
+      --ufv-raspberry-pink: #C03656;     /* SOLO detalles sobre fondos blancos */
+      
+      --ufv-gray-text: #556270;
+      --ufv-border: #D9E2EC;
+
+      --font-headline: 'Playfair Display', Georgia, serif;
+      --font-body: 'Manrope', 'Arimo', sans-serif;
+      --font-label: 'Arimo', sans-serif;
+
+      --ease-ufv: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--ufv-white);
+      color: var(--ufv-blue);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .ufv-canvas-wrapper {
+      max-width: 1160px;
+      margin: 0 auto;
+      background-color: var(--ufv-white);
+      border: 1px solid var(--ufv-border);
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       1. CABECERA INSTITUCIONAL
+       ========================================================================== */
+    .ufv-hero {
+      position: relative;
+      background-color: var(--ufv-dark-blue);
+      color: var(--ufv-white);
+      padding: 44px 48px 48px;
+      overflow: hidden;
+    }
+
+    .ufv-aspas-bg {
+      position: absolute;
+      right: -20px;
+      top: -35px;
+      width: 400px;
+      height: 400px;
+      pointer-events: none;
+      opacity: 0.62;
+      animation: floatAspas 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatAspas {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-12px, 10px) scale(1.04); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+    }
+
+    .ufv-logo-box {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .ufv-bar-accent {
+      width: 48px;
+      height: 4px;
+      background-color: var(--ufv-intense-pink);
+      margin-bottom: 14px;
+      transform-origin: left;
+      animation: growBar 0.7s var(--ease-ufv) both;
+    }
+
+    @keyframes growBar {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ufv-intense-pink);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(34px, 4.2vw, 48px);
+      line-height: 1.15;
+      color: var(--ufv-white);
+      margin-bottom: 14px;
+      font-variant-numeric: lining-nums;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 15.5px;
+      color: #D9EDFF;
+      max-width: 540px;
+    }
+
+    /* ==========================================================================
+       2. SECCIÓN DE 3 MÓDULOS: ETIQUETAS CULTURALES UFV INTERACTIVAS
+       ========================================================================== */
+    .modules-section {
+      padding: 44px 48px 36px;
+      background-color: var(--ufv-white);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--ufv-border);
+    }
+
+    .section-title-group h2 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 28px;
+      color: var(--ufv-blue);
+      line-height: 1.2;
+    }
+
+    .section-hint {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ufv-raspberry-pink);
+    }
+
+    .ufv-tags-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      perspective: 1000px;
+    }
+
+    .ufv-module-tag {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--ufv-white);
+      border: 2px solid var(--ufv-blue);
+      border-radius: 0 0 48px 48px;
+      padding: 26px 26px 34px;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      min-height: 295px;
+      outline: none;
+      transform-style: preserve-3d;
+      transition: 
+        transform 0.35s var(--ease-ufv),
+        background-color 0.35s var(--ease-ufv),
+        border-color 0.35s var(--ease-ufv),
+        box-shadow 0.35s var(--ease-ufv);
+    }
+
+    .ufv-module-tag::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background-color: var(--ufv-raspberry-pink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease-ufv), background-color 0.35s ease;
+    }
+
+    .ufv-module-tag:hover::before {
+      transform: scaleX(1);
+    }
+
+    .ufv-module-tag.is-active::before {
+      transform: scaleX(1);
+      background-color: var(--ufv-sky-blue);
+    }
+
+    .ufv-module-tag:nth-child(1) { animation: slideUpTag 0.6s var(--ease-ufv) 0.06s both; }
+    .ufv-module-tag:nth-child(2) { animation: slideUpTag 0.6s var(--ease-ufv) 0.16s both; }
+    .ufv-module-tag:nth-child(3) { animation: slideUpTag 0.6s var(--ease-ufv) 0.26s both; }
+
+    @keyframes slideUpTag {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ufv-module-tag:hover {
+      border-color: var(--ufv-raspberry-pink);
+      box-shadow: 0 18px 34px rgba(0, 56, 101, 0.12);
+    }
+
+    .ufv-module-tag:active {
+      transform: scale(0.985) !important;
+    }
+
+    .ufv-module-tag.is-active {
+      background-color: var(--ufv-blue);
+      border-color: var(--ufv-blue);
+      box-shadow: 0 20px 38px rgba(0, 26, 51, 0.22);
+    }
+
+    .ripple-circle {
+      position: absolute;
+      border-radius: 50%;
+      background-color: rgba(100, 158, 255, 0.28);
+      transform: scale(0);
+      animation: rippleAnim 0.65s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    .tag-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .tag-number {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--ufv-raspberry-pink);
+      font-variant-numeric: lining-nums;
+      transition: color 0.3s ease, transform 0.35s var(--ease-spring);
+    }
+
+    .ufv-module-tag:hover .tag-number {
+      transform: translateX(3px);
+    }
+
+    .ufv-module-tag.is-active .tag-number {
+      color: var(--ufv-sky-blue);
+    }
+
+    .tag-corner-arrow {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--ufv-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ufv-blue);
+      transition: all 0.35s var(--ease-spring);
+    }
+
+    .ufv-module-tag:hover .tag-corner-arrow {
+      border-color: var(--ufv-raspberry-pink);
+      color: var(--ufv-raspberry-pink);
+      transform: translate(2px, -2px);
+    }
+
+    .ufv-module-tag.is-active .tag-corner-arrow {
+      border-color: rgba(255, 255, 255, 0.3);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--ufv-white);
+      transform: rotate(90deg);
+    }
+
+    /* ==========================================================================
+       ICONOGRAFÍA OFICIAL UFV CON ANIMACIÓN DE TRAZO
+       ========================================================================== */
+    .tag-icon-wrap {
+      margin: 22px 0 18px;
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s var(--ease-spring);
+    }
+
+    .ufv-module-tag:hover .tag-icon-wrap {
+      transform: translateY(-4px) scale(1.08);
+    }
+
+    .ufv-module-tag.is-active .tag-icon-wrap {
+      transform: scale(1.06);
+    }
+
+    .ufv-icon {
+      width: 58px;
+      height: 58px;
+      stroke: var(--ufv-blue);
+      stroke-width: 2.3;
+      fill: none;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+      transition: stroke 0.3s ease;
+    }
+
+    .ufv-icon .draw-line {
+      stroke-dasharray: 160;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.7s var(--ease-ufv);
+    }
+
+    .ufv-module-tag:hover .ufv-icon .draw-line {
+      animation: strokePulse 0.75s var(--ease-ufv);
+    }
+
+    @keyframes strokePulse {
+      0% { stroke-dashoffset: 160; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .ufv-module-tag.is-active .ufv-icon {
+      stroke: var(--ufv-white);
+    }
+
+    .tag-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.15;
+      color: var(--ufv-blue);
+      margin-bottom: 6px;
+      transition: color 0.3s ease, transform 0.3s var(--ease-ufv);
+    }
+
+    .ufv-module-tag:hover .tag-title {
+      transform: translateX(3px);
+    }
+
+    .ufv-module-tag.is-active .tag-title {
+      color: var(--ufv-white);
+    }
+
+    .tag-caption {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 13.5px;
+      color: var(--ufv-gray-text);
+      transition: color 0.3s ease;
+    }
+
+    .ufv-module-tag.is-active .tag-caption {
+      color: #D9EDFF;
+    }
+
+    /* ==========================================================================
+       3. PANEL INTERACTIVO: COMPOSICIÓN A MITADES 1/2
+       ========================================================================== */
+    .preview-drawer {
+      margin: 0 48px 44px;
+      background-color: var(--ufv-light-blue-bg);
+      border: 1px solid var(--ufv-border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 310px;
+      overflow: hidden;
+    }
+
+    .preview-media {
+      position: relative;
+      background-color: var(--ufv-blue);
+      overflow: hidden;
+      min-height: 280px;
+    }
+
+    .preview-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s var(--ease-ufv), opacity 0.3s ease;
+    }
+
+    .preview-drawer:hover .preview-media img {
+      transform: scale(1.04);
+    }
+
+    .preview-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 56, 101, 0.06) 0%, rgba(0, 26, 51, 0.35) 100%);
+      pointer-events: none;
+    }
+
+    .media-badge {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      z-index: 2;
+      background-color: var(--ufv-white);
+      color: var(--ufv-blue);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      box-shadow: 0 4px 12px rgba(0, 26, 51, 0.15);
+    }
+
+    .preview-content {
+      padding: 34px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--ufv-light-blue-bg);
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-ufv);
+    }
+
+    .preview-content.is-switching {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .preview-meta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ufv-raspberry-pink);
+      margin-bottom: 8px;
+    }
+
+    .preview-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 29px;
+      line-height: 1.2;
+      color: var(--ufv-blue);
+      margin-bottom: 12px;
+    }
+
+    .preview-desc {
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      color: var(--ufv-dark-blue);
+      margin-bottom: 20px;
+      max-width: 450px;
+    }
+
+    .preview-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .topic-tag {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--ufv-blue);
+      background-color: var(--ufv-white);
+      border: 1px solid var(--ufv-border);
+      padding: 4px 11px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .topic-tag:hover {
+      border-color: var(--ufv-blue);
+      transform: translateY(-2px);
+    }
+
+    .btn-ufv-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--ufv-action-blue);
+      color: var(--ufv-white);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      overflow: hidden;
+      z-index: 1;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+    }
+
+    .btn-ufv-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--ufv-blue);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s var(--ease-ufv);
+      z-index: -1;
+    }
+
+    .btn-ufv-primary:hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .btn-ufv-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 56, 101, 0.22);
+    }
+
+    .btn-ufv-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-ufv-primary svg {
+      transition: transform 0.3s var(--ease-spring);
+    }
+
+    .btn-ufv-primary:hover svg {
+      transform: translateX(5px);
+    }
+
+    /* ==========================================================================
+       4. PIE INSTITUCIONAL
+       ========================================================================== */
+    .ufv-footer {
+      padding: 16px 48px;
+      background-color: var(--ufv-white);
+      border-top: 1px solid var(--ufv-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ufv-gray-text);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .ufv-hero {
+        padding: 32px 24px;
+      }
+      .modules-section {
+        padding: 32px 24px 24px;
+      }
+      .ufv-tags-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .ufv-module-tag {
+        min-height: auto;
+        border-radius: 0 0 36px 36px;
+      }
+      .preview-drawer {
+        margin: 0 24px 32px;
+        grid-template-columns: 1fr;
+      }
+      .preview-content {
+        padding: 24px;
+      }
+      .ufv-footer {
+        padding: 16px 24px;
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="ufv-canvas-wrapper">
+    
+    <!-- CABECERA INSTITUCIONAL -->
+    <header class="ufv-hero">
+      <svg class="ufv-aspas-bg" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ufvAspaGrad" x1="0" y1="0" x2="300" y2="300" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#649EFF" stop-opacity="0.95"/>
+            <stop offset="60%" stop-color="#003865" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(150,150) rotate(-45) translate(-110,-110)" stroke="url(#ufvAspaGrad)" stroke-width="2">
+          <rect x="10" y="10" width="90" height="22" rx="11"/>
+          <rect x="10" y="42" width="90" height="22" rx="11"/>
+          <rect x="10" y="74" width="90" height="22" rx="11"/>
+          <rect x="120" y="10" width="22" height="90" rx="11"/>
+          <rect x="152" y="10" width="22" height="90" rx="11"/>
+          <rect x="184" y="10" width="22" height="90" rx="11"/>
+          <rect x="10" y="120" width="22" height="90" rx="11"/>
+          <rect x="42" y="120" width="22" height="90" rx="11"/>
+          <rect x="74" y="120" width="22" height="90" rx="11"/>
+          <rect x="116" y="120" width="90" height="22" rx="11"/>
+          <rect x="116" y="152" width="90" height="22" rx="11"/>
+          <rect x="116" y="184" width="90" height="22" rx="11"/>
+        </g>
+      </svg>
+
+      <div class="hero-content">
+        <div class="ufv-logo-box" aria-label="Universidad Francisco de Vitoria">
+          <svg width="142" height="40" viewBox="0 0 213 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="60" height="60" fill="#FFFFFF"/>
+            <g transform="translate(30,30) rotate(-45) translate(-22,-22)" fill="#003865">
+              <path d="M2 2 H18 A2.5 2.5 0 0 1 18 7 H2 Z"/>
+              <path d="M2 9.5 H18 A2.5 2.5 0 0 1 18 14.5 H2 Z"/>
+              <path d="M2 17 H18 A2.5 2.5 0 0 1 18 22 H2 Z"/>
+              <path d="M24 20 V4 A2.5 2.5 0 0 1 29 4 V20 Z"/>
+              <path d="M31.5 20 V4 A2.5 2.5 0 0 1 36.5 4 V20 Z"/>
+              <path d="M39 20 V4 A2.5 2.5 0 0 1 44 4 V20 Z"/>
+              <path d="M2 24 V40 A2.5 2.5 0 0 0 7 40 V24 Z"/>
+              <path d="M9.5 24 V40 A2.5 2.5 0 0 0 14.5 40 V24 Z"/>
+              <path d="M17 24 V40 A2.5 2.5 0 0 0 22 40 V24 Z"/>
+              <path d="M42 24 H26 A2.5 2.5 0 0 0 26 29 H42 Z"/>
+              <path d="M42 31.5 H26 A2.5 2.5 0 0 0 26 36.5 H42 Z"/>
+              <path d="M42 39 H26 A2.5 2.5 0 0 0 26 44 H42 Z"/>
+            </g>
+            <text x="72" y="51" fill="#FFFFFF" font-family="Arimo, Arial, sans-serif" font-weight="700" font-size="57" letter-spacing="-1.5">UFV</text>
+          </svg>
+        </div>
+
+        <div class="ufv-bar-accent"></div>
+        <p class="hero-kicker">Aula Virtual · Extensión Cultural</p>
+        <h1 class="hero-title">Descubre Bolivia</h1>
+        <p class="hero-subtitle">Explora los tres pilares culturales del país y accede directamente a cada módulo en Canvas.</p>
+      </div>
+    </header>
+
+    <!-- SECCIÓN DE 3 MÓDULOS -->
+    <section class="modules-section" aria-label="Módulos del curso">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Módulos del curso</h2>
+        </div>
+        <span class="section-hint">Selecciona un bloque</span>
+      </div>
+
+      <div class="ufv-tags-grid" role="tablist">
+        
+        <!-- MÓDULO 01: LUGARES -->
+        <button type="button" class="ufv-module-tag is-active" id="tab-lugares" role="tab" aria-selected="true" onclick="selectModule('lugares', event)">
+          <div class="tag-top-row">
+            <span class="tag-number">01</span>
+            <span class="tag-corner-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+                <line x1="4" y1="12" x2="12" y2="4"></line>
+                <polyline points="5,4 12,4 12,11"></polyline>
+              </svg>
+            </span>
+          </div>
+
+          <div class="tag-icon-wrap">
+            <svg class="ufv-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <polyline class="draw-line" points="4,38 17,14 26,28 33,18 44,38" />
+              <line class="draw-line" x1="2" y1="38" x2="46" y2="38" />
+              <rect x="33" y="7" width="6" height="6" />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="tag-title">Lugares</h3>
+            <p class="tag-caption">Salar de Uyuni, Titicaca y Andes</p>
+          </div>
+        </button>
+
+        <!-- MÓDULO 02: COMIDA -->
+        <button type="button" class="ufv-module-tag" id="tab-comida" role="tab" aria-selected="false" onclick="selectModule('comida', event)">
+          <div class="tag-top-row">
+            <span class="tag-number">02</span>
+            <span class="tag-corner-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+                <line x1="4" y1="12" x2="12" y2="4"></line>
+                <polyline points="5,4 12,4 12,11"></polyline>
+              </svg>
+            </span>
+          </div>
+
+          <div class="tag-icon-wrap">
+            <svg class="ufv-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path class="draw-line" d="M8,24 H40 V28 C40,35 33,39 24,39 C15,39 8,35 8,28 Z" />
+              <line x1="14" y1="43" x2="34" y2="43" />
+              <line x1="17" y1="11" x2="17" y2="18" />
+              <line x1="24" y1="8" x2="24" y2="18" />
+              <line x1="31" y1="11" x2="31" y2="18" />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="tag-title">Comida</h3>
+            <p class="tag-caption">Salteñas, llajwa y sabores típicos</p>
+          </div>
+        </button>
+
+        <!-- MÓDULO 03: TRADICIONES -->
+        <button type="button" class="ufv-module-tag" id="tab-tradiciones" role="tab" aria-selected="false" onclick="selectModule('tradiciones', event)">
+          <div class="tag-top-row">
+            <span class="tag-number">03</span>
+            <span class="tag-corner-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+                <line x1="4" y1="12" x2="12" y2="4"></line>
+                <polyline points="5,4 12,4 12,11"></polyline>
+              </svg>
+            </span>
+          </div>
+
+          <div class="tag-icon-wrap">
+            <svg class="ufv-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect class="draw-line" x="8" y="8" width="32" height="32" />
+              <polygon class="draw-line" points="24,14 34,24 24,34 14,24" />
+              <rect x="22" y="22" width="4" height="4" />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="tag-title">Tradiciones</h3>
+            <p class="tag-caption">Carnaval de Oruro, danzas y folclore</p>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- PANEL INTERACTIVO A MITADES 1/2 -->
+    <section class="preview-drawer" id="previewPanel" aria-live="polite">
+      <div class="preview-media">
+        <img id="previewImg" src="lugares.jpg" alt="Salar de Uyuni en Bolivia">
+        <span class="media-badge" id="previewBadge">Módulo 01 · Geografía</span>
+      </div>
+
+      <div class="preview-content" id="previewContent">
+        <div>
+          <div class="preview-meta" id="previewMeta">Módulo 01 de 03</div>
+          <h3 class="preview-title" id="previewTitle">Lugares emblemáticos</h3>
+          <p class="preview-desc" id="previewDesc">
+            Recorre el espejo infinito del Salar de Uyuni en Potosí, las aguas sagradas del Lago Titicaca en Copacabana y las ciudades históricas de La Paz y Sucre.
+          </p>
+          <div class="preview-topics" id="previewTopics">
+            <span class="topic-tag">Salar de Uyuni</span>
+            <span class="topic-tag">Lago Titicaca</span>
+            <span class="topic-tag">La Paz y Sucre</span>
+          </div>
+        </div>
+
+        <div>
+          <a href="#ENLACE_MODULO_LUGARES_CANVAS" target="_top" class="btn-ufv-primary" id="previewLink">
+            Entrar al módulo
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+              <line x1="3" y1="8" x2="13" y2="8"></line>
+              <polyline points="9,4 13,8 9,12"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer class="ufv-footer">
+      <span><strong>UFV</strong> · Universidad Francisco de Vitoria</span>
+      <span>Formar mentes para transformar realidades</span>
+    </footer>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       CONTENIDO E IMÁGENES DE LOS 3 MÓDULOS
+       Asegúrate de subir 'comida.jpg' y 'tradiciones.jpg' a tu repositorio de GitHub
+       junto a este index.html.
+       ========================================================================== */
+    const MODULES = {
+      lugares: {
+        meta: 'Módulo 01 de 03',
+        badge: 'Módulo 01 · Geografía',
+        title: 'Lugares emblemáticos',
+        desc: 'Recorre el espejo infinito del Salar de Uyuni en Potosí, las aguas sagradas del Lago Titicaca en Copacabana y las ciudades históricas de La Paz y Sucre.',
+        topics: ['Salar de Uyuni', 'Lago Titicaca', 'La Paz y Sucre'],
+        image: 'lugares.jpg',
+        alt: 'Reflejo en el Salar de Uyuni, Bolivia',
+        url: '#ENLACE_MODULO_LUGARES_CANVAS'
+      },
+      comida: {
+        meta: 'Módulo 02 de 03',
+        badge: 'Módulo 02 · Gastronomía',
+        title: 'Comida y sabores',
+        desc: 'Descubre la cocina boliviana: desde las tradicionales salteñas jugosas acompañadas de llajwa hasta los cultivos ancestrales de quinua real y papas nativas.',
+        topics: ['Salteñas Bolivianas', 'Llajwa Tradicional', 'Quinua Real'],
+        image: 'comida.jpg',
+        alt: 'Salteñas tradicionales bolivianas con llajwa',
+        url: '#ENLACE_MODULO_COMIDA_CANVAS'
+      },
+      tradiciones: {
+        meta: 'Módulo 03 de 03',
+        badge: 'Módulo 03 · Cultura Viva',
+        title: 'Tradiciones y patrimonio',
+        desc: 'Explora las expresiones folclóricas del Carnaval de Oruro —Obra Maestra del Patrimonio Oral e Intangible de la Humanidad—, sus danzas como los Tobas y sus textiles.',
+        topics: ['Carnaval de Oruro', 'Danza de los Tobas', 'Aguayos Andinos'],
+        image: 'tradiciones.jpg',
+        alt: 'Danza de los Tobas en el Carnaval de Oruro, Bolivia',
+        url: '#ENLACE_MODULO_TRADICIONES_CANVAS'
+      }
+    };
+
+    function selectModule(key, event) {
+      const data = MODULES[key];
+      const clickedBtn = document.getElementById('tab-' + key);
+
+      if (event) {
+        const rect = clickedBtn.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
+        ripple.classList.add('ripple-circle');
+        clickedBtn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 650);
+      }
+
+      document.querySelectorAll('.ufv-module-tag').forEach(btn => {
+        btn.classList.remove('is-active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+      clickedBtn.classList.add('is-active');
+      clickedBtn.setAttribute('aria-selected', 'true');
+
+      const contentBox = document.getElementById('previewContent');
+      const img = document.getElementById('previewImg');
+      
+      contentBox.classList.add('is-switching');
+      img.style.opacity = '0.4';
+
+      setTimeout(() => {
+        document.getElementById('previewMeta').textContent = data.meta;
+        document.getElementById('previewBadge').textContent = data.badge;
+        document.getElementById('previewTitle').textContent = data.title;
+        document.getElementById('previewDesc').textContent = data.desc;
+        
+        img.src = data.image;
+        img.alt = data.alt;
+        img.style.opacity = '1';
+
+        document.getElementById('previewLink').href = data.url;
+
+        const topicsContainer = document.getElementById('previewTopics');
+        topicsContainer.innerHTML = data.topics.map(t => `<span class="topic-tag">${t}</span>`).join('');
+
+        contentBox.classList.remove('is-switching');
+      }, 180);
+    }
+
+    document.querySelectorAll('.ufv-module-tag').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -4;
+        const rotateY = ((x - centerX) / centerX) * 4;
+        card.style.transform = `translateY(-6px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  </script>
+</body>
+</html>
